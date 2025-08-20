@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      text-align: center;
+      background: url('https://i.postimg.cc/sBk8zzwg/IMG-20220521-174510-010.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      margin-top: 10%;
+      animation: bounce 2s infinite;
+      text-shadow: 2px 2px 5px black;
+    }
+    p {
+      font-size: 1.5em;
+      text-shadow: 2px 2px 5px black;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 70px;
+      border-radius: 50%;
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { bottom: -150px; }
+      100% { bottom: 100%; }
+    }
+    .cake {
+      margin: 20px auto;
+      width: 150px;
+    }
+    button {
+      background: #ff4081;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      font-size: 1.3em;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e73370;
+    }
+    #surpriseContent {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1: Only Button Shown -->
+  <button onclick="startSurprise()">🎁 Click to Open Your Surprise</button>
+
+  <!-- Step 2: Hidden Content -->
+  <div id="surpriseContent">
+    <h1>🎉 Happy Birthday Nadir Bhai 🎂</h1>
+    <p>May all your dreams come true 💖</p>
+    <img src="https://i.imgur.com/vxTn5LZ.png" alt="Birthday Cake" class="cake">
+    <div id="specialMsg" style="font-size:2em; margin-top:20px; text-shadow:2px 2px 5px black;">
+      💝 Dear Nadir, you are the best friend ever! Stay happy & blessed 🎂🎉
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bdaySong" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Start Surprise on Button Click
+    function startSurprise() {
+      document.querySelector("button").style.display = "none"; // hide button
+      document.getElementById("surpriseContent").style.display = "block"; // show surprise
+      document.getElementById("bdaySong").play(); // play music
+      // Start Balloons
+      setInterval(createBalloon, 500);
+    }
+
+    // Balloons Floating
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * window.innerWidth + "px";
+      balloon.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+      balloon.style.animationDuration = 3 + Math.random() * 3 + "s";
+      document.body.appendChild(balloon);
+      setTimeout(() => { balloon.remove(); }, 6000);
+    }
+  </script>
+
+</body>
+</html>
